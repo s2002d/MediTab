@@ -1,0 +1,143 @@
+@use '@angular/material' as mat;
+
+:root {
+  --mr-bg: #f4f7f8;
+  --mr-surface: #ffffff;
+  --mr-surface-alt: #eef3f5;
+  --mr-text: #0f172a;
+  --mr-text-muted: #475569;
+  --mr-border: #cbd5e1;
+  --mr-primary: #0f766e;
+  --mr-primary-text: #ffffff;
+
+  --mr-taken-bg: #dcfce7;
+  --mr-taken-fg: #14532d;
+  --mr-due-bg: #fef3c7;
+  --mr-due-fg: #78350f;
+  --mr-missed-bg: #fee2e2;
+  --mr-missed-fg: #7f1d1d;
+  --mr-skipped-bg: #e2e8f0;
+  --mr-skipped-fg: #1e293b;
+  --mr-pending-bg: #e0f2fe;
+  --mr-pending-fg: #0c4a6e;
+}
+
+html {
+  height: 100%;
+  font-size: 17px;
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$cyan-palette,
+        tertiary: mat.$blue-palette,
+        theme-type: light,
+      ),
+      typography: Roboto,
+      density: 0,
+    )
+  );
+}
+
+html.dark-theme {
+  --mr-bg: #0f172a;
+  --mr-surface: #1e293b;
+  --mr-surface-alt: #273549;
+  --mr-text: #f8fafc;
+  --mr-text-muted: #cbd5e1;
+  --mr-border: #475569;
+  --mr-primary: #2dd4bf;
+  --mr-primary-text: #042f2e;
+
+  --mr-taken-bg: #14532d;
+  --mr-taken-fg: #bbf7d0;
+  --mr-due-bg: #78350f;
+  --mr-due-fg: #fef3c7;
+  --mr-missed-bg: #7f1d1d;
+  --mr-missed-fg: #fecaca;
+  --mr-skipped-bg: #334155;
+  --mr-skipped-fg: #e2e8f0;
+  --mr-pending-bg: #0c4a6e;
+  --mr-pending-fg: #bae6fd;
+
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$cyan-palette,
+        tertiary: mat.$blue-palette,
+        theme-type: dark,
+      ),
+      typography: Roboto,
+      density: 0,
+    )
+  );
+}
+
+body {
+  background-color: var(--mr-bg);
+  color: var(--mr-text);
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  margin: 0;
+  height: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.mr-page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.mr-card {
+  background: var(--mr-surface);
+  border: 1px solid var(--mr-border);
+  border-radius: 16px;
+  padding: 1.25rem;
+}
+
+.mr-touch-btn {
+  min-height: 48px !important;
+  min-width: 48px !important;
+  font-size: 1rem !important;
+  font-weight: 500 !important;
+  padding: 0 1.125rem !important;
+}
+
+.mr-muted {
+  color: var(--mr-text-muted);
+}
+
+.mr-error-banner {
+  background: var(--mr-missed-bg);
+  color: var(--mr-missed-fg);
+  border: 1px solid var(--mr-missed-fg);
+  border-radius: 12px;
+  padding: 0.875rem 1rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+.mr-warning-banner {
+  background: var(--mr-due-bg);
+  color: var(--mr-due-fg);
+  border: 1px solid var(--mr-due-fg);
+  border-radius: 12px;
+  padding: 0.875rem 1rem;
+  font-weight: 500;
+}
+
+.mr-success-banner {
+  background: var(--mr-taken-bg);
+  color: var(--mr-taken-fg);
+  border: 1px solid var(--mr-taken-fg);
+  border-radius: 12px;
+  padding: 0.875rem 1rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+}

@@ -1,0 +1,5 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/medremind?serverTimezone=Asia/Colombo&useUnicode=true&characterEncoding=utf8}
+    username: ${DB_USER:medremind}
+    password: ${DB_PASSWORD:}

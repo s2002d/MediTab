@@ -1,0 +1,69 @@
+spring:
+  application:
+    name: medremind-backend
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/medremind?serverTimezone=Asia/Colombo&useUnicode=true&characterEncoding=utf8}
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:mk9120}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: ${APP_TIMEZONE:Asia/Colombo}
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+  jackson:
+    time-zone: ${APP_TIMEZONE:Asia/Colombo}
+  mail:
+    host: ${SMTP_HOST:localhost}
+    port: ${SMTP_PORT:25}
+    username: ${SMTP_USER:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail.smtp.auth: ${SMTP_AUTH:false}
+      mail.smtp.starttls.enable: ${SMTP_STARTTLS:false}
+
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never
+
+app:
+  timezone: ${APP_TIMEZONE:Asia/Colombo}
+  cors-origin: ${APP_CORS_ORIGIN:http://localhost:4200}
+  token-ttl-days: 30
+  anthropic:
+    api-key: ${ANTHROPIC_API_KEY:}
+    model: ${ANTHROPIC_MODEL:claude-sonnet-4-5}
+    base-url: https://api.anthropic.com
+  push:
+    vapid-public-key: ${VAPID_PUBLIC_KEY:}
+    vapid-private-key: ${VAPID_PRIVATE_KEY:}
+    vapid-subject: ${VAPID_SUBJECT:mailto:admin@medremind.local}
+  sms:
+    enabled: ${SMS_ENABLED:false}
+    provider: ${SMS_PROVIDER:webhook}
+    webhook-url: ${SMS_WEBHOOK_URL:}
+    webhook-auth-header: ${SMS_WEBHOOK_AUTH_HEADER:}
+    twilio-account-sid: ${TWILIO_ACCOUNT_SID:}
+    twilio-auth-token: ${TWILIO_AUTH_TOKEN:}
+    twilio-from-number: ${TWILIO_FROM_NUMBER:}
+  mail:
+    enabled: ${SMTP_ENABLED:false}
+    from: ${SMTP_FROM:}
+
+logging:
+  level:
+    com.medremind: INFO
+    org.hibernate.SQL: WARN
