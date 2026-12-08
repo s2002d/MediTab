@@ -3,8 +3,8 @@ spring:
     name: medremind-backend
   datasource:
     url: ${DB_URL:jdbc:mysql://localhost:3306/medremind?serverTimezone=Asia/Colombo&useUnicode=true&characterEncoding=utf8}
-    username: ${DB_USER:root}
-    password: ${DB_PASSWORD:mk9120}
+    username: ${DB_USER:}
+    password: ${DB_PASSWORD:}
     driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
     hibernate:
